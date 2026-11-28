@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terraforming Other Planets: Year 6 Research Hub</title>
+<title>Terraforming Other Planets: Year 6 Balanced Argument Backbone</title>
 <style>
   :root {
     --bg-space: #0b0f19;
@@ -35,9 +35,34 @@
 
   header {
     background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #31102f 100%);
-    padding: 3rem 1.5rem;
+    padding: 2.75rem 1.5rem;
     text-align: center;
     border-bottom: 2px solid var(--border-color);
+  }
+
+  .top-nav {
+    max-width: 1080px;
+    margin: 0 auto 1.25rem auto;
+    text-align: left;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+
+  .back-link:hover {
+    background: rgba(56, 189, 248, 0.2);
   }
 
   header h1 {
@@ -48,7 +73,7 @@
   }
 
   header p {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto 1.25rem auto;
     color: var(--text-muted);
     font-size: 1.05rem;
@@ -63,10 +88,11 @@
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
+    margin-bottom: 0.75rem;
   }
 
   .container {
-    max-width: 1050px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 0 1.25rem;
   }
@@ -82,13 +108,19 @@
 
   .planet-compare h2 {
     font-size: 1.25rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.4rem;
     color: var(--accent-cyan);
+  }
+
+  .planet-compare > p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
   }
 
   .compare-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 1rem;
   }
 
@@ -100,7 +132,7 @@
   }
 
   .stat-box h3 {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -128,9 +160,9 @@
     background-color: var(--bg-card);
     color: var(--text-muted);
     border: 1px solid var(--border-color);
-    padding: 0.7rem 1.15rem;
+    padding: 0.7rem 1.1rem;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -145,6 +177,16 @@
     background-color: var(--accent-cyan);
     color: #090d16;
     border-color: var(--accent-cyan);
+  }
+
+  .tab-btn.tab-fundamental {
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+
+  .tab-btn.tab-fundamental.active {
+    background-color: var(--accent-amber);
+    color: #090d16;
+    border-color: var(--accent-amber);
   }
 
   /* Content Panels */
@@ -181,44 +223,74 @@
     color: var(--text-muted);
   }
 
-  .fact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* Paired Evidence Arena (Objective Weighing of Evidence) */
+  .evidence-arena {
+    display: flex;
+    flex-direction: column;
     gap: 1.25rem;
     margin-bottom: 1.75rem;
   }
 
-  .fact-card {
+  .evidence-pair {
     background-color: #0f1522;
     border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 1.25rem;
   }
 
-  .fact-card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
-    color: var(--accent-amber);
+  .pair-topic {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  .fact-card p {
-    font-size: 0.95rem;
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .evidence-side {
+    background-color: #151c2c;
+    border-radius: 8px;
+    padding: 1rem;
+    border-left: 3px solid var(--accent-amber);
+  }
+
+  .evidence-side.side-b {
+    border-left-color: var(--accent-purple);
+  }
+
+  .evidence-side h3 {
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
+    color: #ffffff;
+  }
+
+  .evidence-side p {
+    font-size: 0.93rem;
     color: #dce4ec;
   }
 
   .quote-box {
     background-color: rgba(167, 139, 250, 0.08);
     border-left: 4px solid var(--accent-purple);
-    padding: 1.25rem;
+    padding: 1.2rem;
     border-radius: 0 8px 8px 0;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.15rem;
   }
 
   .quote-box blockquote {
     font-style: italic;
-    font-size: 1.05rem;
+    font-size: 1.03rem;
     color: #ffffff;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
   }
 
   .quote-box cite {
@@ -229,32 +301,39 @@
     font-weight: 600;
   }
 
-  .thinking-prompt {
+  .weighing-box {
     background-color: rgba(52, 211, 153, 0.08);
     border: 1px dashed var(--accent-emerald);
     border-radius: 8px;
     padding: 1.25rem;
+    margin-top: 1.5rem;
   }
 
-  .thinking-prompt h4 {
+  .weighing-box h4 {
     color: var(--accent-emerald);
     margin-bottom: 0.5rem;
     font-size: 1rem;
   }
 
-  .thinking-prompt ul {
+  .weighing-box ul {
     margin-left: 1.25rem;
     color: #dce4ec;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
 
-  .thinking-prompt li {
+  .weighing-box li {
     margin-bottom: 0.35rem;
   }
 
-  /* Interactive Glossary / Key Vocabulary */
-  .vocab-section {
+  /* Interactive Glossary & Writing Toolkit */
+  .two-col-tools {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
     margin-top: 2.5rem;
+  }
+
+  .vocab-section, .starters-section {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -267,7 +346,13 @@
     color: var(--accent-amber);
   }
 
-  .vocab-section > p {
+  .starters-section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-purple);
+  }
+
+  .vocab-section > p, .starters-section > p {
     color: var(--text-muted);
     margin-bottom: 1.25rem;
     font-size: 0.95rem;
@@ -313,7 +398,43 @@
     display: block;
   }
 
-  /* Interactive Evidence Sorter (No answers forced!) */
+  .starters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+
+  .starter-card {
+    background-color: #0f1522;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .starter-card h3 {
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-purple);
+    margin-bottom: 0.55rem;
+  }
+
+  .starter-card ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #dce4ec;
+  }
+
+  .starter-card li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .starter-card li:last-child {
+    border-bottom: none;
+  }
+
+  /* Essay Backbone & Conclusion Builder */
   .planner-section {
     margin-top: 2.5rem;
     background-color: var(--bg-card);
@@ -330,34 +451,100 @@
 
   .planner-section > p {
     color: var(--text-muted);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     font-size: 0.95rem;
+  }
+
+  .theme-row {
+    background-color: #0f1522;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.15rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .theme-row-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .theme-row-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .weight-select {
+    background-color: #151c2c;
+    color: var(--accent-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .planner-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .planner-box {
-    background-color: #0f1522;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
   }
 
   .planner-box label {
     display: block;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: #fff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.4rem;
+    color: #dce4ec;
   }
 
   .planner-box textarea {
     width: 100%;
-    height: 110px;
+    height: 85px;
     background-color: #151c2c;
+    color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.65rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+
+  .planner-box textarea:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+  }
+
+  .conclusion-box {
+    background-color: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .conclusion-box h3 {
+    color: var(--accent-cyan);
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .conclusion-box p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .conclusion-box textarea {
+    width: 100%;
+    height: 95px;
+    background-color: #0f1522;
     color: #fff;
     border: 1px solid var(--border-color);
     border-radius: 6px;
@@ -367,25 +554,43 @@
     resize: vertical;
   }
 
-  .planner-box textarea:focus {
-    outline: none;
-    border-color: var(--accent-cyan);
+  .planner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
   }
 
   .btn-copy {
-    margin-top: 1rem;
     background-color: var(--accent-emerald);
     color: #090d16;
     border: none;
-    padding: 0.65rem 1.2rem;
+    padding: 0.7rem 1.25rem;
     border-radius: 8px;
     font-weight: 700;
     cursor: pointer;
     font-size: 0.95rem;
   }
 
+  .btn-clear {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.7rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
   .btn-copy:hover {
     opacity: 0.9;
+  }
+
+  .btn-clear:hover {
+    color: #fff;
+    border-color: var(--accent-rose);
   }
 
   /* Sources Section */
@@ -408,7 +613,7 @@
   }
 
   .sources-list li {
-    padding: 0.7rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid var(--border-color);
     font-size: 0.92rem;
     color: var(--text-muted);
@@ -433,10 +638,13 @@
 
 <header>
   <div class="container">
-    <span class="badge-neutral">100% Factual Research Hub &bull; Year 6 Balanced Argument</span>
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; Back to Mission Portal</a>
+    </div>
+    <span class="badge-neutral">100% Factual Essay Backbone &bull; Year 6 Balanced Argument</span>
     <h1>Should Humanity Terraform Other Planets?</h1>
     <p>
-      <strong>Terraforming</strong> means changing a planet’s atmosphere, temperature, and surface so that humans, plants, and animals from Earth could survive there without spacesuits. Explore the 5 key themes below to gather evidence and decide your own points!
+      <strong>Terraforming</strong> means changing a planet’s atmosphere, temperature, and surface so Earth life can survive there without spacesuits. Use this evidence backbone to examine <em>whether terraforming is even necessary in the first place</em>, weigh up the facts across all 5 categories, and reach your own reasoned conclusion.
     </p>
   </div>
 </header>
@@ -445,7 +653,8 @@
 
   <!-- Quick Fact Comparison: Earth vs Mars -->
   <section class="planet-compare" aria-label="Earth vs Mars Fact Comparison">
-    <h2>Fact File: Earth vs. Mars (The Most Studied Candidate)</h2>
+    <h2>Baseline Fact File: Earth vs. Mars (Useful for Your Introduction)</h2>
+    <p>Before arguing whether we should change another planet, compare how different Mars currently is from Earth:</p>
     <div class="compare-grid">
       <div class="stat-box">
         <h3>Average Temperature</h3>
@@ -468,36 +677,103 @@
 
   <!-- Theme Navigation Tabs -->
   <nav class="tabs" role="tablist" aria-label="Research Themes">
-    <button class="tab-btn active" onclick="openTab(event, 'tech')" role="tab" aria-selected="true">1. Technological &amp; Science</button>
+    <button class="tab-btn tab-fundamental active" onclick="openTab(event, 'core')" role="tab" aria-selected="true">0. Why Terraform at All?</button>
+    <button class="tab-btn" onclick="openTab(event, 'tech')" role="tab" aria-selected="false">1. Technological &amp; Science</button>
     <button class="tab-btn" onclick="openTab(event, 'env')" role="tab" aria-selected="false">2. Environmental</button>
     <button class="tab-btn" onclick="openTab(event, 'econ')" role="tab" aria-selected="false">3. Economical</button>
     <button class="tab-btn" onclick="openTab(event, 'pol')" role="tab" aria-selected="false">4. Political &amp; Legal</button>
     <button class="tab-btn" onclick="openTab(event, 'moral')" role="tab" aria-selected="false">5. Moral &amp; Ethical</button>
   </nav>
 
-  <!-- PANEL 1: TECHNOLOGICAL / SCIENCE -->
-  <section id="tech" class="panel active" role="tabpanel">
+  <!-- PANEL 0: THE FUNDAMENTAL QUESTION -->
+  <section id="core" class="panel active" role="tabpanel">
     <div class="panel-header">
-      <h2>1. Technological &amp; Scientific Facts</h2>
-      <p>What do scientists say about how terraforming works and whether our technology can do it?</p>
+      <h2>0. The Fundamental Question: Should We Terraform in the First Place?</h2>
+      <p>Before diving into the 5 themes, look at the biggest question of all: does humanity actually need to reshape whole planets, or are there other ways to explore space?</p>
     </div>
 
-    <div class="fact-grid">
-      <div class="fact-card">
-        <h3>What Would Need to Change?</h3>
-        <p>According to NASA and planetary scientists, making Mars Earth-like requires three huge steps: thickening its thin atmosphere, warming the planet so ice melts into liquid water, and protecting the surface from harmful space radiation.</p>
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Core Debate A &bull; Long-Term Survival vs. Staying on Earth</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>The "Multi-Planetary Insurance" Evidence</h3>
+            <p>Earth has suffered five major mass extinctions (such as the asteroid strike 66 million years ago) and faces risks from supervolcanoes and climate instability. Because 100% of known life lives on one planet, planetary scientists note that establishing a self-sustaining biosphere elsewhere prevents a single global disaster from wiping out humanity.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>The "Earth Is Irreplaceable" Evidence</h3>
+            <p>Earth’s biosphere took 3.8 billion years to evolve a breathable atmosphere, liquid oceans, fertile soil, and a protective magnetic field. Even in a worst-case climate scenario on Earth, our planet remains millions of times warmer, richer in oxygen, and more habitable than Mars or Venus.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>2018 NASA Study on Gas Supplies</h3>
-        <p>A 2018 study sponsored by NASA (led by Bruce Jakosky and Christopher Edwards) found that Mars does not have enough trapped carbon dioxide gas in its rocks and ice caps to thicken the atmosphere using today’s technology.</p>
+
+      <div class="evidence-pair">
+        <div class="pair-topic">Core Debate B &bull; Reshaping a Planet vs. Living in Domes &amp; Robots</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Why Terraforming Is Proposed</h3>
+            <p>Inside pressurized domes or underground tunnels, humans would always depend on complex life-support machines—a single air leak or power failure would be fatal. Terraforming aims to create an open-air environment where humans can walk outside, farm crops in soil, and live freely.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Why Alternatives Are Proposed</h3>
+            <p>Many aerospace engineers point out that humanity does not need to terraform an entire planet to explore or live in space. Pressurized habitats ("paraterraforming"), rotating orbital stations, and advanced AI robots can study Mars and mine resources without altering an entire world’s climate.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>Future Biotech &amp; Engineering Ideas</h3>
-        <p>In 2024 and 2025, researchers at Pioneer Labs and Los Alamos National Laboratory noted that advances in reusable rockets, artificial mirrors in space, and genetically engineered microbes (tiny living organisms that make oxygen) could make small-scale changes possible in the future.</p>
+    </div>
+
+    <div class="quote-box">
+      <blockquote>“We are running out of space on Earth and we need to break through the technical limitations preventing us living elsewhere in the universe.”</blockquote>
+      <cite>&mdash; Professor Stephen Hawking, Theoretical Physicist (Starmus Festival Keynote, 2017)</cite>
+    </div>
+
+    <div class="quote-box">
+      <blockquote>“For the foreseeable future, there is no ‘Planet B’—even a damaged Earth is far more hospitable to human life than any other body in the Solar System.”</blockquote>
+      <cite>&mdash; Lord Martin Rees, UK Astronomer Royal (On the Future: Prospects for Humanity, 2018)</cite>
+    </div>
+
+    <div class="weighing-box">
+      <h4>How to Weigh This Up for Your Introduction &amp; Conclusion:</h4>
+      <ul>
+        <li>Ask yourself: Is building a "backup planet" a wise long-term goal, or is it more realistic to protect Earth and use pressurized habitats/robots in space?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PANEL 1: TECHNOLOGICAL / SCIENCE -->
+  <section id="tech" class="panel" role="tabpanel">
+    <div class="panel-header">
+      <h2>1. Technological &amp; Scientific Evidence</h2>
+      <p>Weighing the scientific evidence on whether terraforming is technically achievable and what science gains from trying.</p>
+    </div>
+
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 1.1 &bull; Planetary Resources &amp; Feasibility</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Evidence of Major Scientific Barriers (2018)</h3>
+            <p>A 2018 NASA-sponsored study by Bruce Jakosky and Christopher Edwards measured all carbon dioxide locked in Mars’s ice caps and rocks. They found that releasing all of it would only raise Mars’s air pressure to about 7% of Earth’s—nowhere near enough to warm the planet or let humans survive without pressure suits.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Evidence of New Breakthroughs (2024–2025)</h3>
+            <p>In 2024 and 2025, scientists published new studies in <em>Science Advances</em> and <em>Nature Astronomy</em> showing that launching engineered reflective nanoparticles (tiny glitter-like rods made from Martian iron and aluminium) into Mars’s air could trap heat 5,000 times more efficiently than greenhouse gases, warming Mars by over 28&deg;C within months to decades.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>Timescales</h3>
-        <p>Scientific estimates suggest that changing an entire planet’s climate would not happen quickly—it would likely take anywhere from several hundred years to 100,000 years.</p>
+
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 1.2 &bull; Timescales &amp; Scientific Value</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Long-Term Engineering &amp; Biotech Potential</h3>
+            <p>Researchers at Pioneer Labs and Los Alamos National Laboratory note that genetically engineered extremophile microbes (tough bacteria that survive extreme cold and radiation) could gradually convert carbon dioxide into oxygen while producing useful Earth technologies like drought-resistant crops.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Multi-Century Timescales &amp; Unsolved Hurdles</h3>
+            <p>Even if Mars is warmed, planetary scientists estimate that generating a breathable oxygen atmosphere would take between 1,000 and 100,000 years. Furthermore, Mars has only 38% of Earth’s gravity—and scientists do not yet know if human bones, hearts, and children can grow healthily in low gravity over generations.</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -508,14 +784,13 @@
 
     <div class="quote-box">
       <blockquote>“Mars terraforming research offers a vital testbed for planetary science, potentially validating theories or exposing knowledge gaps.”</blockquote>
-      <cite>&mdash; Dr. Erika Alden DeBenedictis &amp; Dr. Nina Lanza, Nature Astronomy (2025)</cite>
+      <cite>&mdash; Dr. Erika Alden DeBenedictis &amp; Dr. Nina Lanza, Nature Astronomy (Vol. 9, 2025)</cite>
     </div>
 
-    <div class="thinking-prompt">
-      <h4>Questions to Help You Form Your Own Arguments:</h4>
+    <div class="weighing-box">
+      <h4>Weighing the Scientific Evidence:</h4>
       <ul>
-        <li>How might breakthroughs in science and engineering help humans solve huge problems on Earth as well?</li>
-        <li>If the technology does not exist yet and could take thousands of years, how does that affect whether we should start now?</li>
+        <li>Which carries more weight in your argument: the fact that human science constantly invents new solutions (like nanoparticle warming and engineered microbes), or the hard physical limits of low gravity, missing gases, and thousand-year timescales?</li>
       </ul>
     </div>
   </section>
@@ -523,44 +798,49 @@
   <!-- PANEL 2: ENVIRONMENTAL -->
   <section id="env" class="panel" role="tabpanel">
     <div class="panel-header">
-      <h2>2. Environmental Facts</h2>
-      <p>How does terraforming relate to Earth’s climate, natural disasters, and the environment of other worlds?</p>
+      <h2>2. Environmental Evidence</h2>
+      <p>Weighing the environmental impacts on both Earth’s fragile climate and the natural environment of other planets.</p>
     </div>
 
-    <div class="fact-grid">
-      <div class="fact-card">
-        <h3>A "Backup" Biosphere</h3>
-        <p>Earth has experienced five major mass extinctions in its history (such as the asteroid impact 66 million years ago). Some scientists point out that life currently exists on only one known planet, leaving all Earth species vulnerable to global disasters.</p>
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 2.1 &bull; Impact on Earth’s Climate Efforts</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Advancing Climate Science for Earth</h3>
+            <p>Studying how to regulate another planet’s temperature, water cycle, and atmosphere gives climate scientists controlled models to test carbon-capture and atmospheric repair methods—knowledge that can be directly applied to fighting climate change on Earth.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Risk of Distraction from Earth’s Crisis</h3>
+            <p>Human greenhouse gas emissions have already warmed Earth by over 1.1&deg;C since the late 1800s, threatening coral reefs, ice sheets, and coastal cities. Environmentalists warn that treating Mars as an "escape hatch" could weaken political urgency to cut emissions and protect Earth’s biodiversity today.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>Earth’s Current Climate Challenges</h3>
-        <p>On Earth, human greenhouse gas emissions have raised global average temperatures by over 1.1&deg;C since the late 1800s, causing sea-level rise and extreme weather. Scientists are working to stabilize Earth’s climate right now.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Unpredictable Planetary Climates</h3>
-        <p>Changing a whole planet’s climate is complex. For example, Venus has a thick carbon dioxide atmosphere that created a "runaway greenhouse effect," leaving its surface at a scorching +460&deg;C—hot enough to melt lead.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Solar Wind &amp; Atmosphere Loss</h3>
-        <p>Because Mars lost its global magnetic field billions of years ago, charged particles from the Sun (solar wind) slowly strip gases away from its upper atmosphere into space.</p>
-      </div>
-    </div>
 
-    <div class="quote-box">
-      <blockquote>“We are running out of space on Earth and we need to break through the technical limitations preventing us living elsewhere in the universe.”</blockquote>
-      <cite>&mdash; Professor Stephen Hawking, Theoretical Physicist (2017)</cite>
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 2.2 &bull; Planetary Climate Stability</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Creating New Living Ecosystems</h3>
+            <p>Mars is currently a frozen, irradiated desert with no liquid surface water. Introducing hardy lichens, algae, and plants could transform a sterile wasteland into a thriving, self-regulating green biosphere.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Unpredictable Climate Risks &amp; Solar Wind</h3>
+            <p>Planetary climates can spiral out of control: Venus suffered a "runaway greenhouse effect" that left its surface at +460&deg;C. Meanwhile, because Mars has no global magnetic field, charged solar wind particles continuously strip gases from its upper atmosphere into space.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="quote-box">
       <blockquote>“Should we settle Mars soon, two things could well happen. Firstly, having a second home on Mars may effectively remove any incentive for solving Earth's problems... Secondly, since we have not yet learned how to manage the Earth, there is a good chance that Mars could end up ruined as well.”</blockquote>
-      <cite>&mdash; Keekok Lee, Environmental Philosopher, Philosophy Now</cite>
+      <cite>&mdash; Keekok Lee, Environmental Philosopher, Philosophy Now (Issue 38, 2002)</cite>
     </div>
 
-    <div class="thinking-prompt">
-      <h4>Questions to Help You Form Your Own Arguments:</h4>
+    <div class="weighing-box">
+      <h4>Weighing the Environmental Evidence:</h4>
       <ul>
-        <li>Could learning how to warm and manage another planet teach us how to repair Earth’s environment?</li>
-        <li>Might focusing on a "second planet" distract people from protecting Earth’s ecosystems today?</li>
+        <li>Does planetary engineering teach humanity how to become better caretakers of climates, or should humans prove we can stabilize Earth’s climate before attempting to engineer another world?</li>
       </ul>
     </div>
   </section>
@@ -568,39 +848,54 @@
   <!-- PANEL 3: ECONOMICAL -->
   <section id="econ" class="panel" role="tabpanel">
     <div class="panel-header">
-      <h2>3. Economical Facts</h2>
-      <p>What are the costs, resources, and financial impacts of space exploration and planetary engineering?</p>
+      <h2>3. Economical Evidence</h2>
+      <p>Weighing the financial costs, humanitarian opportunity costs, and economic returns of deep-space engineering.</p>
     </div>
 
-    <div class="fact-grid">
-      <div class="fact-card">
-        <h3>The Cost of Reaching Mars</h3>
-        <p>According to NASA Ames Research Center studies, simply sending the first crewed mission to Mars (without terraforming it) is estimated to cost between $120 billion and $500 billion.</p>
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 3.1 &bull; Taxpayer Spending vs. Global Needs</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Scale of Space Spending &amp; Private Investment</h3>
+            <p>According to Novaspace, global government space spending was $132B–$137B per year (2024–2025)—less than 0.15% of global GDP. Meanwhile, the total global space economy reached $626 billion in 2025, with 78% funded by private companies rather than taxpayers.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Astronomical Costs vs. Urgent Earth Aid</h3>
+            <p>NASA Ames studies estimate that even a single crewed mission to Mars costs $120B–$500B, while full terraforming would cost many trillions. By contrast, in 2024 the United Nations appealed for $49.6 billion to provide food, clean water, and shelter for 198 million people in crisis—and only received $21.2 billion.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>The Scale of Terraforming Costs</h3>
-        <p>Moving trillions of tonnes of gases, building giant space mirrors, or launching hundreds of thousands of cargo rockets would cost many trillions of dollars over centuries—far more than any single country’s annual budget.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Space Economy &amp; Spin-off Inventions</h3>
-        <p>Money spent on space programs does not disappear into space—it pays engineers, scientists, and factories on Earth. Past space programs led to everyday inventions like water filtration systems, solar panels, memory foam, and satellite weather forecasting.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Global Needs on Earth</h3>
-        <p>According to the United Nations, billions of people on Earth still need reliable access to clean drinking water, healthcare, education, and clean energy, which also require major government funding.</p>
+
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 3.2 &bull; Economic Returns vs. Opportunity Cost</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Jobs &amp; Everyday Spin-Off Technologies</h3>
+            <p>Money spent on space is spent on Earth—employing hundreds of thousands of scientists, technicians, and manufacturers. Past space programs generated trillions in economic value through spin-offs like water purification systems, solar panels, MRI scanners, and weather satellites.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Uncertain Payback Over Centuries</h3>
+            <p>Unlike weather satellites or GPS, which pay back their costs within years, terraforming a planet would take centuries before producing any financial return—tying up vast engineering talent and raw materials that could build clean energy grids or hospitals today.</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="quote-box">
       <blockquote>“If you could take 100 people at a time, you would need 10,000 trips to get to a million people... It would probably be 10 cargo trips for every human trip, so more like 100,000 trips.”</blockquote>
-      <cite>&mdash; Elon Musk, CEO of SpaceX (2016)</cite>
+      <cite>&mdash; Elon Musk, CEO of SpaceX (International Astronautical Congress, 2016)</cite>
     </div>
 
-    <div class="thinking-prompt">
-      <h4>Questions to Help You Form Your Own Arguments:</h4>
+    <div class="quote-box">
+      <blockquote>“In 2024, humanitarian challenges reached unprecedented levels, with 323.4 million people needing assistance worldwide... Despite appealing for $49.6 billion, only $21.2 billion was received, creating critical gaps in essential services.”</blockquote>
+      <cite>&mdash; United Nations Global Issues Report: Crisis and Emergency Response (2024)</cite>
+    </div>
+
+    <div class="weighing-box">
+      <h4>Weighing the Economic Evidence:</h4>
       <ul>
-        <li>How can governments balance spending money on long-term scientific dreams versus immediate needs like hospitals, schools, and poverty on Earth?</li>
-        <li>Could space mining and new space technologies eventually create jobs and wealth for people on Earth?</li>
+        <li>How should you weigh the jobs and inventions created by space research against the reality that billions of people on Earth still lack basic healthcare, clean water, and humanitarian aid?</li>
       </ul>
     </div>
   </section>
@@ -608,26 +903,37 @@
   <!-- PANEL 4: POLITICAL & LEGAL -->
   <section id="pol" class="panel" role="tabpanel">
     <div class="panel-header">
-      <h2>4. Political &amp; Legal Facts</h2>
-      <p>Who owns other planets, and what do international space laws say about changing them?</p>
+      <h2>4. Political &amp; Legal Evidence</h2>
+      <p>Weighing international treaties, peaceful cooperation precedents, and geopolitical rivalries over who controls space.</p>
     </div>
 
-    <div class="fact-grid">
-      <div class="fact-card">
-        <h3>The Outer Space Treaty (1967)</h3>
-        <p>Signed by over 115 countries (including the UK, USA, Russia, and China), this United Nations treaty is the main law of space. Article II states that no country can claim ownership of the Moon, Mars, or any other planet.</p>
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 4.1 &bull; International Law &amp; Planetary Ownership</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Precedents for Peaceful Shared Governance</h3>
+            <p>On Earth, 58 nations govern Antarctica peacefully under the 1959 Antarctic Treaty—freezing land claims and dedicating the continent to science. Similarly, by late 2026, 78 nations had signed the Artemis Accords, committing to transparent, peaceful cooperation and data sharing on the Moon and Mars.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Legal Prohibitions Under the 1967 Treaty</h3>
+            <p>Over 115 countries signed the 1967 UN Outer Space Treaty. Article II forbids any nation from claiming ownership of Mars, while Article IX requires states to avoid "harmful contamination." Legal scholars argue that deliberately altering an entire planet’s atmosphere violates this treaty.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>"Province of All Mankind"</h3>
-        <p>Article I of the Outer Space Treaty says that exploring and using space must be done for the benefit and in the interests of all countries, whether rich or poor.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Article IX: Avoiding Harmful Contamination</h3>
-        <p>The treaty requires countries to avoid "harmful contamination" of other planets. Legal experts debate whether changing a planet's entire atmosphere breaks this rule.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Global Cooperation vs. Competition</h3>
-        <p>Projects like the International Space Station (ISS) show that rival nations can work together peacefully in space. However, wealthy nations and private companies have far more rockets than developing nations, raising questions about fairness.</p>
+
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 4.2 &bull; Global Unity vs. Power Inequality</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>A Uniting Goal for Humanity</h3>
+            <p>A multi-century planetary project is too large for any single country, requiring shared funding, engineering, and scientific cooperation across borders—similar to how 15 nations built and operated the International Space Station (ISS) together for over 25 years.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Rival Blocs &amp; Unequal Representation</h3>
+            <p>Major space powers remain divided: China and Russia did not sign the Artemis Accords, forming a separate lunar alliance instead. Moreover, developing countries without space agencies risk having no voice in decisions that permanently alter a planet belonging to "all mankind."</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -636,11 +942,15 @@
       <cite>&mdash; Article II, United Nations Outer Space Treaty (1967)</cite>
     </div>
 
-    <div class="thinking-prompt">
-      <h4>Questions to Help You Form Your Own Arguments:</h4>
+    <div class="quote-box">
+      <blockquote>“It is in the interest of all mankind that Antarctica shall continue forever to be used exclusively for peaceful purposes and shall not become the scene or object of international discord.”</blockquote>
+      <cite>&mdash; Preamble, The Antarctic Treaty (1959)</cite>
+    </div>
+
+    <div class="weighing-box">
+      <h4>Weighing the Political &amp; Legal Evidence:</h4>
       <ul>
-        <li>If no single country owns Mars, who gets to decide whether or how to change it?</li>
-        <li>Would a giant project like terraforming bring countries together in peace, or cause arguments over land and resources?</li>
+        <li>Do treaties like the Antarctic Treaty and Artemis Accords prove humans can govern another planet fairly, or would the lack of ownership laws and rivalry between superpowers spark conflict?</li>
       </ul>
     </div>
   </section>
@@ -648,118 +958,312 @@
   <!-- PANEL 5: MORAL & ETHICAL -->
   <section id="moral" class="panel" role="tabpanel">
     <div class="panel-header">
-      <h2>5. Moral &amp; Ethical Facts</h2>
-      <p>What are the big questions about right and wrong when it comes to changing another world?</p>
+      <h2>5. Moral &amp; Ethical Evidence</h2>
+      <p>Weighing humanity’s duties to potential alien life, untouched natural worlds, and future generations.</p>
     </div>
 
-    <div class="fact-grid">
-      <div class="fact-card">
-        <h3>Could Microbes Already Live on Mars?</h3>
-        <p>Scientists have not found life on Mars yet, but liquid water existed there billions of years ago, and tiny microscopic organisms (microbes) could potentially still survive deep underground.</p>
+    <div class="evidence-arena">
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 5.1 &bull; Potential Alien Microbes vs. Spreading Life</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>The Duty to Spread &amp; Nurture Life</h3>
+            <p>Philosophers and engineers who favour terraforming argue that as far as we know, Earth is the only place in the universe with living creatures. They argue humans have a moral duty to carry life, biodiversity, and consciousness to barren, dead worlds.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Protecting Native Martian Microbes</h3>
+            <p>Liquid water existed on ancient Mars, and microscopic life (microbes) could still survive deep underground. Astrobiologists warn that terraforming Mars would change its temperature and chemistry, potentially causing the extinction of an entire alien tree of life before we ever discover it.</p>
+          </div>
+        </div>
       </div>
-      <div class="fact-card">
-        <h3>Intrinsic Value of Nature</h3>
-        <p>Some philosophers argue that wildernesses—like Antarctica on Earth or the canyons of Mars—have value simply for existing in their natural state, even if no humans live there.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Spreading Life vs. Preserving Worlds</h3>
-        <p>Other thinkers argue that intelligent life has a moral duty to spread living ecosystems across lifeless worlds, so that consciousness and biodiversity survive long into the future.</p>
-      </div>
-      <div class="fact-card">
-        <h3>Fairness for All Humans</h3>
-        <p>Ethicists also ask: if only a small number of people could ever travel to a terraformed planet, would it be fair to spend the world’s resources on a project that only a few people get to experience?</p>
+
+      <div class="evidence-pair">
+        <div class="pair-topic">Evidence Pair 5.2 &bull; Wilderness Value &amp; Human Fairness</div>
+        <div class="pair-grid">
+          <div class="evidence-side">
+            <h3>Securing a Future for Unborn Generations</h3>
+            <p>Long-term ethicists argue that decisions made today affect trillions of future humans. Expanding beyond Earth could give future generations vast room to live, learn, and flourish without exhausting Earth’s limited resources.</p>
+          </div>
+          <div class="evidence-side side-b">
+            <h3>Intrinsic Value of Nature &amp; Equal Access</h3>
+            <p>Environmental ethicists argue that untouched wonders like Olympus Mons (the Solar System’s tallest volcano) have value simply for existing in their natural state. Ethicists also ask whether it is fair to spend global wealth on a world that only a tiny, wealthy elite could ever visit.</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="quote-box">
       <blockquote>“If there is life on Mars, I believe we should do nothing with Mars. Mars then belongs to the Martians, even if the Martians are only microbes.”</blockquote>
-      <cite>&mdash; Carl Sagan, Astronomer &amp; Planetary Scientist, Cosmos (1980)</cite>
+      <cite>&mdash; Carl Sagan, Astronomer &amp; Planetary Scientist, Cosmos (Chapter 5: "Blues for a Red Planet", 1980)</cite>
     </div>
 
     <div class="quote-box">
       <blockquote>“I would say that failure to terraform Mars constitutes failure to live up to our human nature and a betrayal of our responsibility as members of the community of life itself.”</blockquote>
-      <cite>&mdash; Dr. Robert Zubrin, Aerospace Engineer &amp; Author of The Case for Mars (1996)</cite>
+      <cite>&mdash; Dr. Robert Zubrin, Aerospace Engineer &amp; Author of The Case for Mars (Chapter 9, 1996)</cite>
     </div>
 
-    <div class="thinking-prompt">
-      <h4>Questions to Help You Form Your Own Arguments:</h4>
+    <div class="weighing-box">
+      <h4>Weighing the Moral &amp; Ethical Evidence:</h4>
       <ul>
-        <li>Do humans have the right to reshape an entire planet if it appears lifeless, or should space remain untouched?</li>
-        <li>What should happen if scientists discover tiny alien bacteria on Mars?</li>
+        <li>Which moral principle is stronger: spreading Earth life to a seemingly dead planet, or protecting a pristine world and any microscopic Martian life that might exist there?</li>
       </ul>
     </div>
   </section>
 
-  <!-- Interactive Key Vocabulary -->
-  <section class="vocab-section">
-    <h2>Year 6 Writer’s Word Bank (Click any word to reveal its meaning)</h2>
-    <p>Using accurate scientific and formal vocabulary will make your balanced argument sound clear and well-researched.</p>
-    <div class="vocab-grid">
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Terraforming</span><span>+</span></div>
-        <div class="vocab-def">Literally "Earth-shaping": deliberately changing a planet’s air, temperature, and surface so Earth life can live there.</div>
+  <!-- Writing Support: Word Bank & Formal Sentence Starters -->
+  <div class="two-col-tools">
+    <section class="vocab-section">
+      <h2>Year 6 Writer’s Word Bank (Click any word to reveal its meaning)</h2>
+      <p>Using accurate scientific and formal vocabulary will make your balanced argument clear and authoritative.</p>
+      <div class="vocab-grid">
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Terraforming</span><span>+</span></div>
+          <div class="vocab-def">Literally "Earth-shaping": deliberately changing a planet’s air, temperature, and surface so Earth life can live there.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Paraterraforming</span><span>+</span></div>
+          <div class="vocab-def">Building enclosed, breathable domes or underground cities on another planet instead of changing the whole planet’s sky.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Biosphere</span><span>+</span></div>
+          <div class="vocab-def">All the regions of a planet where living organisms exist—including land, oceans, and air.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Greenhouse Effect</span><span>+</span></div>
+          <div class="vocab-def">When certain gases or particles in an atmosphere trap heat from the Sun, warming up the planet’s surface.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Planetary Protection</span><span>+</span></div>
+          <div class="vocab-def">International rules to stop spacecraft from carrying Earth germs to other planets, or bringing harmful germs back.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Treaty / Accords</span><span>+</span></div>
+          <div class="vocab-def">Formal written agreements between different countries that set peaceful rules everyone promises to follow.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Opportunity Cost</span><span>+</span></div>
+          <div class="vocab-def">What you have to give up when you choose to spend money or resources on one thing instead of another.</div>
+        </div>
+        <div class="vocab-item" onclick="this.classList.toggle('open')">
+          <div class="vocab-term"><span>Microbes</span><span>+</span></div>
+          <div class="vocab-def">Tiny living things (like bacteria) that are too small to see without a microscope.</div>
+        </div>
       </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Atmosphere</span><span>+</span></div>
-        <div class="vocab-def">The layer of gases surrounding a planet. Earth’s atmosphere keeps us warm and gives us oxygen to breathe.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Greenhouse Effect</span><span>+</span></div>
-        <div class="vocab-def">When certain gases in an atmosphere trap heat from the Sun, warming up the planet’s surface.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Biosphere</span><span>+</span></div>
-        <div class="vocab-def">All the regions of a planet where living organisms exist—including land, oceans, and air.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Planetary Protection</span><span>+</span></div>
-        <div class="vocab-def">International rules to stop spacecraft from carrying Earth germs to other planets, or bringing harmful germs back.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Treaty</span><span>+</span></div>
-        <div class="vocab-def">A formal, written agreement between different countries that sets rules everyone promises to follow.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Microbes</span><span>+</span></div>
-        <div class="vocab-def">Tiny living things (like bacteria) that are too small to see without a microscope.</div>
-      </div>
-      <div class="vocab-item" onclick="this.classList.toggle('open')">
-        <div class="vocab-term"><span>Ethics</span><span>+</span></div>
-        <div class="vocab-def">Moral principles that help people decide what is fair, responsible, right, or wrong.</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Student Planning Scratchpad -->
+    <section class="starters-section">
+      <h2>Formal Writing Toolkit (Sentence Openers &amp; Weighing Up)</h2>
+      <p>Use these neutral sentence starters to introduce evidence, compare sides fairly, and write a reasoned conclusion.</p>
+      <div class="starters-grid">
+        <div class="starter-card">
+          <h3>Introducing a Viewpoint</h3>
+          <ul>
+            <li>Supporters of terraforming argue that...</li>
+            <li>From a scientific perspective...</li>
+            <li>Proponents of planetary engineering highlight...</li>
+            <li>Many planetary scientists suggest...</li>
+          </ul>
+        </div>
+        <div class="starter-card">
+          <h3>Switching to the Other Side</h3>
+          <ul>
+            <li>On the other hand, critics point out...</li>
+            <li>Conversely, environmental ethicists warn...</li>
+            <li>Despite these potential benefits...</li>
+            <li>However, from an economic standpoint...</li>
+          </ul>
+        </div>
+        <div class="starter-card">
+          <h3>Adding Evidence &amp; Quotes</h3>
+          <ul>
+            <li>According to NASA research (2018)...</li>
+            <li>This is supported by Article II of...</li>
+            <li>For instance, data reveals that...</li>
+            <li>As astronomer Carl Sagan famously stated...</li>
+          </ul>
+        </div>
+        <div class="starter-card">
+          <h3>Weighing Up (Conclusion)</h3>
+          <ul>
+            <li>Having weighed the evidence across...</li>
+            <li>While the scientific ambition is...</li>
+            <li>On balance, the strongest evidence suggests...</li>
+            <li>In conclusion, humanity should prioritize...</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Essay Backbone & Conclusion Builder -->
   <section class="planner-section">
-    <h2>Your Balanced Argument Note-Pad</h2>
-    <p>Type your own ideas below as you read the facts! Nothing is pre-filled—these are your arguments to build.</p>
-    <div class="planner-grid">
-      <div class="planner-box">
-        <label for="for-notes">Points FOR Terraforming (Your Ideas):</label>
-        <textarea id="for-notes" placeholder="Write facts or quotes you want to use for the 'FOR' paragraphs..."></textarea>
+    <h2>Your Essay Backbone &amp; Evidence Weigh-In</h2>
+    <p>Log your <strong>For</strong> and <strong>Against</strong> evidence for each theme, choose which side has the stronger evidence in that category, and then use your weigh-ins to write a clear, justified conclusion!</p>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">0. Core Question: Do We Need to Terraform at All?</div>
+        <select id="core-weight" class="weight-select" aria-label="Weigh evidence for Core Question">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
       </div>
-      <div class="planner-box">
-        <label for="against-notes">Points AGAINST Terraforming (Your Ideas):</label>
-        <textarea id="against-notes" placeholder="Write facts or quotes you want to use for the 'AGAINST' paragraphs..."></textarea>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="core-for">Evidence FOR Terraforming at All:</label>
+          <textarea id="core-for" placeholder="e.g. Multi-planetary backup against extinctions; open-air living vs. fragile domes..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="core-against">Evidence AGAINST Terraforming at All:</label>
+          <textarea id="core-against" placeholder="e.g. Earth is irreplaceable (Rees); paraterraforming domes &amp; robots avoid changing whole planets..."></textarea>
+        </div>
       </div>
     </div>
-    <button class="btn-copy" onclick="copyNotes()">Copy My Notes to Clipboard</button>
-    <span id="copy-status" style="margin-left: 1rem; color: var(--accent-emerald); font-size: 0.9rem;"></span>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">1. Technological &amp; Science</div>
+        <select id="tech-weight" class="weight-select" aria-label="Weigh evidence for Technological and Science">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="tech-for">Evidence FOR:</label>
+          <textarea id="tech-for" placeholder="e.g. 2024–2025 nanoparticle warming &amp; engineered microbes; planetary science testbed..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="tech-against">Evidence AGAINST:</label>
+          <textarea id="tech-against" placeholder="e.g. NASA 2018 study on CO2 limits; 38% low gravity risks; 1,000–100,000 year timescale..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">2. Environmental</div>
+        <select id="env-weight" class="weight-select" aria-label="Weigh evidence for Environmental">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="env-for">Evidence FOR:</label>
+          <textarea id="env-for" placeholder="e.g. Learning climate regulation helps Earth; turning a sterile desert into a living biosphere..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="env-against">Evidence AGAINST:</label>
+          <textarea id="env-against" placeholder="e.g. Distracts from Earth's 1.1&deg;C warming (Lee); Venus runaway greenhouse &amp; Mars solar wind..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">3. Economical</div>
+        <select id="econ-weight" class="weight-select" aria-label="Weigh evidence for Economical">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="econ-for">Evidence FOR:</label>
+          <textarea id="econ-for" placeholder="e.g. High-skill jobs on Earth, spin-off inventions, $626B space economy (78% private)..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="econ-against">Evidence AGAINST:</label>
+          <textarea id="econ-against" placeholder="e.g. Trillion-dollar cost &amp; 100,000 cargo trips vs. UN $49.6B humanitarian appeal gap..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">4. Political &amp; Legal</div>
+        <select id="pol-weight" class="weight-select" aria-label="Weigh evidence for Political and Legal">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="pol-for">Evidence FOR:</label>
+          <textarea id="pol-for" placeholder="e.g. Antarctic Treaty &amp; 78 Artemis Accords nations show peaceful shared governance..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="pol-against">Evidence AGAINST:</label>
+          <textarea id="pol-against" placeholder="e.g. 1967 Outer Space Treaty Articles II &amp; IX; rival space blocs &amp; unequal voice for poorer nations..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-row">
+      <div class="theme-row-header">
+        <div class="theme-row-title">5. Moral &amp; Ethical</div>
+        <select id="moral-weight" class="weight-select" aria-label="Weigh evidence for Moral and Ethical">
+          <option value="Undecided">Weighing the evidence: Undecided</option>
+          <option value="FOR evidence is stronger">Weighing the evidence: FOR is stronger</option>
+          <option value="AGAINST evidence is stronger">Weighing the evidence: AGAINST is stronger</option>
+          <option value="Both sides are equally balanced">Weighing the evidence: Equally balanced</option>
+        </select>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-box">
+          <label for="moral-for">Evidence FOR:</label>
+          <textarea id="moral-for" placeholder="e.g. Duty to spread life to barren worlds (Zubrin) &amp; securing a future for unborn generations..."></textarea>
+        </div>
+        <div class="planner-box">
+          <label for="moral-against">Evidence AGAINST:</label>
+          <textarea id="moral-against" placeholder="e.g. Protecting potential Martian microbes (Sagan), pristine wilderness, &amp; fairness for all humans..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Your Reasoned Conclusion -->
+    <div class="conclusion-box">
+      <h3>Final Step: Draft Your Balanced Conclusion</h3>
+      <p>Look at your "Weighing the evidence" choices above. Which arguments were most convincing overall, and what is your final judgement (e.g., Yes, No, or Only under strict conditions such as proving no Martian microbes exist first)?</p>
+      <textarea id="final-conclusion" placeholder="Having weighed the scientific, environmental, economic, political, and moral evidence, I conclude that..."></textarea>
+    </div>
+
+    <div class="planner-actions">
+      <button class="btn-copy" onclick="copyNotes()">Copy Complete Essay Backbone to Clipboard</button>
+      <button class="btn-clear" onclick="clearNotes()">Clear All Boxes</button>
+      <span id="copy-status" style="color: var(--accent-emerald); font-size: 0.9rem; font-weight: 600;"></span>
+    </div>
   </section>
 
-  <!-- Verified Sources -->
+  <!-- Standardized Verified Sources -->
   <section class="sources-section">
     <h2>List of Verified Research Sources</h2>
     <ul class="sources-list">
       <li><strong>NASA (2018):</strong> <em>Mars Terraforming Not Possible Using Present-Day Technology</em> &mdash; Research by Bruce Jakosky &amp; Christopher Edwards, published in <em>Nature Astronomy</em>. <a href="https://www.nasa.gov/news-release/mars-terraforming-not-possible-using-present-day-technology/" target="_blank" rel="noopener">nasa.gov</a></li>
-      <li><strong>United Nations Office for Outer Space Affairs (1967):</strong> <em>Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (Outer Space Treaty)</em>. <a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener">unoosa.org</a></li>
-      <li><strong>Nature Astronomy (2025):</strong> <em>Mars Terraforming Research Perspectives</em> &mdash; Dr. Erika Alden DeBenedictis (Pioneer Labs) &amp; Dr. Nina Lanza (Los Alamos National Laboratory).</li>
+      <li><strong>Science Advances (2024):</strong> <em>Feasibility of Keeping Mars Warm with Nanoparticles</em> &mdash; Samaneh Ansari, Edwin S. Kite, et al., Vol. 10, Issue 32. <a href="https://www.science.org/doi/10.1126/sciadv.adn4650" target="_blank" rel="noopener">science.org</a></li>
+      <li><strong>Nature Astronomy (2025):</strong> <em>The Case for Mars Terraforming Research</em> &mdash; Dr. Erika Alden DeBenedictis (Pioneer Labs), Dr. Nina Lanza (Los Alamos National Laboratory), et al., Vol. 9, pp. 634&ndash;639. <a href="https://www.nature.com/articles/s41550-025-02548-0" target="_blank" rel="noopener">nature.com</a></li>
+      <li><strong>Lord Martin Rees (2018):</strong> <em>On the Future: Prospects for Humanity</em> &mdash; Princeton University Press (Discussion on space habitats vs. terraforming).</li>
       <li><strong>NASA Ames Research Center (2016):</strong> <em>Humans to Mars Will Cost About “Half a Trillion Dollars” and Life Support Roughly Two Billion Dollars</em> &mdash; Harry W. Jones, International Conference on Environmental Systems. <a href="https://ntrs.nasa.gov/citations/20200000973" target="_blank" rel="noopener">ntrs.nasa.gov</a></li>
-      <li><strong>Carl Sagan (1980):</strong> <em>Cosmos</em> &mdash; Discussion on planetary protection and potential Martian microbes.</li>
-      <li><strong>Dr. Robert Zubrin (1996):</strong> <em>The Case for Mars: The Plan to Settle the Red Planet and Why We Must</em> &mdash; Simon &amp; Schuster.</li>
+      <li><strong>United Nations (2024):</strong> <em>Global Issues: Crisis and Emergency Response</em> &mdash; Humanitarian appeal and global assistance statistics. <a href="https://www.un.org/en/global-issues/crisis-and-emergency-response" target="_blank" rel="noopener">un.org</a></li>
+      <li><strong>Novaspace (2026):</strong> <em>Government Space Programs (25th Edition) &amp; Global Space Economy Report</em> &mdash; Annual government and commercial space expenditure data. <a href="https://nova.space/press-release/global-space-spending-reaches-137b-marking-a-defense-led-era/" target="_blank" rel="noopener">nova.space</a></li>
+      <li><strong>United Nations Office for Outer Space Affairs (1967):</strong> <em>Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (Outer Space Treaty)</em>, Articles I, II &amp; IX. <a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener">unoosa.org</a></li>
+      <li><strong>Secretariat of the Antarctic Treaty (1959):</strong> <em>The Antarctic Treaty</em>, Preamble &amp; Articles I&ndash;IV. <a href="https://www.ats.aq/e/antarctictreaty.html" target="_blank" rel="noopener">ats.aq</a></li>
+      <li><strong>NASA (2020&ndash;2026):</strong> <em>The Artemis Accords: Principles for Cooperation in the Civil Exploration and Use of the Moon, Mars, Comets, and Asteroids for Peaceful Purposes</em>. <a href="https://www.nasa.gov/artemis-accords/" target="_blank" rel="noopener">nasa.gov/artemis-accords</a></li>
+      <li><strong>Carl Sagan (1980):</strong> <em>Cosmos</em>, Chapter 5: "Blues for a Red Planet" &mdash; Random House. <a href="https://www.planetary.org/articles/carl-sagan-on-mars" target="_blank" rel="noopener">planetary.org</a></li>
+      <li><strong>Dr. Robert Zubrin (1996):</strong> <em>The Case for Mars: The Plan to Settle the Red Planet and Why We Must</em>, Chapter 9: "Terraforming Mars" &mdash; Simon &amp; Schuster.</li>
       <li><strong>Keekok Lee (2002):</strong> <em>The Ethics of Terraforming</em> &mdash; <em>Philosophy Now</em>, Issue 38. <a href="https://philosophynow.org/issues/38/The_Ethics_of_Terraforming" target="_blank" rel="noopener">philosophynow.org</a></li>
-      <li><strong>Professor Stephen Hawking (2017):</strong> Starmus Festival &amp; BBC Documentary <em>Expedition New Earth</em> on humanity becoming a multi-planetary species.</li>
+      <li><strong>Professor Stephen Hawking (2017):</strong> Starmus Festival Keynote &amp; BBC Documentary <em>Expedition New Earth</em> on humanity becoming a multi-planetary species.</li>
     </ul>
   </section>
 
@@ -782,14 +1286,51 @@
   }
 
   function copyNotes() {
-    const forText = document.getElementById('for-notes').value;
-    const againstText = document.getElementById('against-notes').value;
-    const combined = "MY BALANCED ARGUMENT NOTES: TERRAFORMING OTHER PLANETS\n\n--- POINTS FOR ---\n" + forText + "\n\n--- POINTS AGAINST ---\n" + againstText;
-    navigator.clipboard.writeText(combined).then(() => {
-      const status = document.getElementById('copy-status');
-      status.textContent = "Copied to clipboard!";
-      setTimeout(() => { status.textContent = ""; }, 3000);
+    const themes = [
+      { title: "0. CORE QUESTION: WHY TERRAFORM AT ALL?", forId: "core-for", againstId: "core-against", weightId: "core-weight" },
+      { title: "1. TECHNOLOGICAL & SCIENCE", forId: "tech-for", againstId: "tech-against", weightId: "tech-weight" },
+      { title: "2. ENVIRONMENTAL", forId: "env-for", againstId: "env-against", weightId: "env-weight" },
+      { title: "3. ECONOMICAL", forId: "econ-for", againstId: "econ-against", weightId: "econ-weight" },
+      { title: "4. POLITICAL & LEGAL", forId: "pol-for", againstId: "pol-against", weightId: "pol-weight" },
+      { title: "5. MORAL & ETHICAL", forId: "moral-for", againstId: "moral-against", weightId: "moral-weight" }
+    ];
+
+    let output = "MY BALANCED ARGUMENT ESSAY BACKBONE: TERRAFORMING OTHER PLANETS\n====================================================================\n\n";
+    themes.forEach(t => {
+      const fVal = document.getElementById(t.forId).value.trim() || "(No notes yet)";
+      const aVal = document.getElementById(t.againstId).value.trim() || "(No notes yet)";
+      const wVal = document.getElementById(t.weightId).value;
+      output += t.title + "\n  [" + wVal + "]\n  * FOR: " + fVal + "\n  * AGAINST: " + aVal + "\n\n";
     });
+
+    const conclusion = document.getElementById("final-conclusion").value.trim() || "(No conclusion drafted yet)";
+    output += "FINAL REASONED CONCLUSION\n-------------------------\n" + conclusion + "\n";
+
+    navigator.clipboard.writeText(output).then(() => {
+      const status = document.getElementById('copy-status');
+      status.textContent = "Complete essay backbone & conclusion copied!";
+      setTimeout(() => { status.textContent = ""; }, 3500);
+    });
+  }
+
+  function clearNotes() {
+    const ids = [
+      "core-for", "core-against",
+      "tech-for", "tech-against",
+      "env-for", "env-against",
+      "econ-for", "econ-against",
+      "pol-for", "pol-against",
+      "moral-for", "moral-against",
+      "final-conclusion"
+    ];
+    ids.forEach(id => { document.getElementById(id).value = ""; });
+
+    const weights = ["core-weight", "tech-weight", "env-weight", "econ-weight", "pol-weight", "moral-weight"];
+    weights.forEach(id => { document.getElementById(id).selectedIndex = 0; });
+
+    const status = document.getElementById('copy-status');
+    status.textContent = "All planner boxes reset.";
+    setTimeout(() => { status.textContent = ""; }, 2500);
   }
 </script>
 
